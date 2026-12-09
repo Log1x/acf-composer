@@ -299,6 +299,20 @@ abstract class Block extends Composer implements BlockContract
     public $autoInlineEditing = null;
 
     /**
+     * Hide fields in sidebar.
+     *
+     * @var bool
+     */
+    public $hideFieldsInSidebar = false;
+
+    /**
+     * Show expanded editor buttons.
+     *
+     * @var bool
+     */
+    public $expandedEditorButtons = true;
+
+    /**
      * The block attributes.
      */
     public function attributes(): array
@@ -684,6 +698,8 @@ abstract class Block extends Composer implements BlockContract
             'validate' => $this->validate,
             'use_post_meta' => $this->usePostMeta,
             'auto_inline_editing' => $this->autoInlineEditing ?? false,
+            'hide_fields_in_sidebar' => $this->hideFieldsInSidebar,
+            'expanded_editor_buttons' => $this->expandedEditorButtons,
             'render_callback' => function (
                 $block,
                 $content = '',
@@ -746,6 +762,8 @@ abstract class Block extends Composer implements BlockContract
                 'usePostMeta' => $this->usePostMeta,
                 'validate' => $this->validate,
                 'autoInlineEditing' => $this->autoInlineEditing ?? false,
+                'hideFieldsInSidebar' => $this->hideFieldsInSidebar,
+                'expandedEditorButtons' => $this->expandedEditorButtons,
             ])
             ->forget([
                 'api_version',
@@ -759,6 +777,8 @@ abstract class Block extends Composer implements BlockContract
                 'use_post_meta',
                 'validate',
                 'auto_inline_editing',
+                'hide_fields_in_sidebar',
+                'expanded_editor_buttons',
                 'uses_context',
                 'provides_context',
             ]);
